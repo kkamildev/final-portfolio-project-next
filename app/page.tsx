@@ -1,65 +1,148 @@
-import Image from "next/image";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+
+// import types
+import {type FC } from "react";
+
+// import modules
+import PageTitle from "@/react/components/PageTitle";
+import AnimatedBar from "@/react/components/AnimatedBar";
+
+// import assets
+import bullseye from "@/react/assets/bullseye.png"
+import questionMark from "@/react/assets/questionMark.png"
+import it from "@/react/assets/it.png"
+import me from "@/react/assets/me.jpg"
+import polandFlag from "@/react/assets/polandFlag.webp"
+import server from "@/react/assets/server.png"
+import careerPath from "@/react/assets/careerPath.png"
+import collaboration from "@/react/assets/collaboration.png"
+import AboutSection from "@/react/components/AboutSection";
+
+// TS types
+type Props = {
+
 }
+
+
+// main component
+const AboutPage : FC<Props> = ({}) => {
+
+    return (
+        <>
+            {/* <SEO
+                title="About Me - KKamildev Portfolio"
+                desc="Hi my name is Kamil Kijak, I am student of computer science. So let me introduce myself"
+                url="https://aboutme.pixlesofte.com"
+                img={me}
+            /> */}
+            <section className="m-2 p-2 flex flex-col">
+                <PageTitle title="About Me" subtitle="So let me introduce myself"/>
+                <ul className="text-white">
+                    <AboutSection
+                        title={<>My name is Kamil Kijak | <span className="text-red-800">Kkamildev</span></>}
+                        description={<>I am a computer science student from <span className="text-red-800">Poland near Kraków city</span>. I love work with computers and general IT sector. I am passionate about these with peaceful and quiet ambience around me. <span className="text-red-800">Kkamildev</span> is my nickname used for example in <span className="text-purple-800">Github</span></>}
+                        images={[me, polandFlag]}
+                        alts={["photo of me", "Poland flag"]}
+                        className="bg-red-800"
+                    />
+                    <section className="my-10">
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-900 m-0!"
+                            borders={["20%", "60%"]}
+                        />
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-800 m-0!"
+                            borders={["20%", "60%"]}
+                        />
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-700 m-0!"
+                            borders={["20%", "60%"]}
+                        />
+                    </section>
+                    <AboutSection
+                        title={<>Let me talk about my <span className="text-red-800">Beginnings</span> in IT</>}
+                        description={<>So my beginnings are interesting they are have roots in childhood. First programming language which I have started is <span className="text-yellow-500">Python</span>, but also before I very liked commands in games or primitives like Scratch. I created few python basic games, but main progress was when I have applicated to <span className="text-red-800">technican high-school</span>. I have introduced to programming <span className="text-purple-700">websites, apps and server utilities</span></>}
+                        reversedFlex
+                        images={[it, server]}
+                        alts={["IT technology icon", "server icon"]}
+                        className="bg-blue-800"
+                    />
+                    <section className="my-10">
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-900 m-0!"
+                            borders={["20%", "60%"]}
+                        />
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-800 m-0! "
+                            borders={["20%", "60%"]}
+                        />
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-700 m-0! "
+                            borders={["20%", "60%"]}
+                        />
+                    </section>
+                    <AboutSection
+                        title={<>So what is my current <span className="text-red-800">situation</span>?</>}
+                        description={<>I have huge contact with a lot of <span className="text-red-800">IT technologies</span> and also many of them know on good, also I practice new and improve my already known technologies. I also like to build <span className="text-green-700">projects</span> to show my skills and also test it to new technology environment. Now I am looking for <span className="text-yellow-500">intern or other kind of collaboration</span> to take a huge IT step</>}
+                        margin
+                        reversedFlex
+                        images={[questionMark, collaboration]}
+                        alts={["question mark", "collaboration icon"]}
+                        className="bg-yellow-500"
+                    />
+                    <section className="my-10">
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-900 m-0! "
+                            borders={["20%", "60%"]}
+                        />
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-800 m-0! "
+                            borders={["20%", "60%"]}
+                        />
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-700 m-0! "
+                            borders={["20%", "60%"]}
+                        />
+                    </section>
+                    <AboutSection
+                        title={<>Finally, <span className="text-red-800">my future</span> path in IT</>}
+                        description={<>I want in become a <span className="text-red-800">software-developer specialist</span>, collect more experience about IT brand and work to improve myself, build very good <span className="text-green-700">IT projects even prepared for production and deployment</span> to world as fully working software or service. I have many plans to become <span className="text-yellow-500">my IT path</span> very optimistic and good for me</>}
+                        images={[bullseye, careerPath]}
+                        alts={["bullseye icon", "career path icon"]}
+                        className="bg-green-700"
+                    />
+                    <section className="my-10">
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-900 m-0! "
+                            borders={["20%", "60%"]}
+                        />
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-800 m-0! "
+                            borders={["20%", "60%"]}
+                        />
+                        <AnimatedBar
+                            animationDuration={Math.random() * 1000 + 1000}
+                            className="bg-red-700 m-0! "
+                            borders={["20%", "60%"]}
+                        />
+                    </section>
+                </ul>
+            </section>
+        </>
+    )
+}
+
+// export components
+export default AboutPage;
+
