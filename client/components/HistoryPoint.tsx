@@ -1,4 +1,6 @@
 
+"use client"
+
 // import types
 import {type FC, type ReactNode } from "react";
 

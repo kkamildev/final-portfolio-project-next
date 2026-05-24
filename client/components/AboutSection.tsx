@@ -41,7 +41,7 @@ const AboutSection : FC<Props> = ({title, description, margin = false, reversedF
     }, [])
 
     return(
-        <section className={`flex flex-col ${reversedFlex ? "lg:flex-row-reverse" : "lg:flex-row"} ${visible ? "animate-fadeInUp" : ""} gap-x-5 gap-y-5 items-center my-30`}>
+        <section className={`flex flex-col ${reversedFlex ? "lg:flex-row-reverse" : "lg:flex-row"} ${visible ? "animate-fadeInUp" : ""} opacity-0 gap-x-5 gap-y-5 items-center my-30`}>
             {margin && <section className="flex-1"></section>}
             <section className="flex-2">
                 <h3 className="text-2xl font-extrabold">{title}</h3>
