@@ -1,12 +1,12 @@
 
 // import types
 import type { FC} from "react";
-import {type SetURLSearchParams } from "react-router-dom";
+import {type StaticImageData } from "next/image";
 
 // import modules
 import { useState, useRef, useEffect } from "react";
-import ProjectsData from "../../utils/ProjectsData";
-import { Link } from "react-router-dom";
+import projectsData from "../../utils/ProjectsData";
+import Link from "next/link";
 
 
 // import assets
@@ -17,12 +17,12 @@ import { Link } from "react-router-dom";
 // TS types
 type Props = {
     projectName:string,
-    image:string,
+    image:StaticImageData,
     tags:string[],
     tagsColors:string[],
     simpleDescription?:string,
     completed?:boolean,
-    onChooseTag:SetURLSearchParams
+    onChooseTag:(value:string) => void
 }
 
 // main component
@@ -55,12 +55,12 @@ const ProjectCard : FC<Props> = ({projectName, image, tags, tagsColors, simpleDe
                     simpleDescription &&
                     <p className="font-bold text-zinc-700 text-center text-xl italic my-2 w-[75%] mb-5">{simpleDescription}</p>
                 }
-                <img src={image} alt={`${projectName} project image`} className="rounded-xl w-[75%]" loading="lazy"/>
+                <img src={image.src} alt={`${projectName} project image`} className="rounded-xl w-[75%]" loading="lazy"/>
                 <h3 className="text-2xl font-bold text-white-700 text-center my-5">Categories:</h3>
                 <section className="grid grid-cols-1 xl:grid-cols-2 mb-5 gap-3">
                     {
                         tags.map((obj, index) => 
-                            <section onClick={() => onChooseTag({search: "#" + obj})} title="View category" key={index} className={`p-2 ${tagsColors[index] || "bg-red-800"} rounded-lg font-extrabold text-center hover:scale-105 transition-transform duration-100 ease-in-out cursor-pointer`}>
+                            <section onClick={() => onChooseTag("#" + obj)} title="View category" key={index} className={`p-2 ${tagsColors[index] || "bg-red-800"} rounded-lg font-extrabold text-center hover:scale-105 transition-transform duration-100 ease-in-out cursor-pointer`}>
                                 {obj}
                             </section>
                         )
@@ -68,7 +68,7 @@ const ProjectCard : FC<Props> = ({projectName, image, tags, tagsColors, simpleDe
                 </section>
             </section>
             <section className="flex justify-center mt-5">
-                <Link to={`/projects/${ProjectsData().findIndex((obj) => obj.name === projectName)}`}>
+                <Link href={`/projects/${projectsData().findIndex((obj) => obj.name === projectName)}`}>
                     <button className="m-2 p-2 bg-red-900 hover:bg-red-800 hover:scale-105 text-white text-xl font-bold cursor-pointer rounded-md transition-all duration-100 ease-in-out">
                         Show Project
                     </button>

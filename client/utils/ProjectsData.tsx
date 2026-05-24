@@ -59,7 +59,7 @@ type Project = {
 
 
 // main component
-const ProjectsData = () : Project[] => {
+const projectsData = () : Project[] => {
     return [
         {
             name:"Minesweeper",
@@ -404,5 +404,5 @@ const ProjectsData = () : Project[] => {
 }
 
 // export modules
-export default ProjectsData;
+export default projectsData;
 export type {Project, ProjectSource, TechnologyCard}
