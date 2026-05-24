@@ -29,7 +29,6 @@ const Page : FC<Props> = ({}) => {;
 export default Page;
 
 // Metadata
-
 export const metadata: Metadata = generateMetadata({
     title:"My work and learn history - KKamildev Portfolio",
     description:"Hi my name is Kamil Kijak, I am student of computer science. Let me tell my interesting learning and working path",

@@ -15,8 +15,6 @@ import LanguageSection from "@/client/components/knowledge/LanguageSection";
 import PolandFlag from "../assets/polandFlag.png"
 import UsaFlag from "../assets/usaFlag.webp"
 
-
-
 // TS types
 type Props = {
 
