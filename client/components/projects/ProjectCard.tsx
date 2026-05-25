@@ -42,6 +42,7 @@ const ProjectCard : FC<Props> = ({projectName, image, tags, tagsColors, simpleDe
         if(ref.current)
         observer.observe(ref.current);
     }, []);
+    console.log(projectsData().findIndex((obj) => obj.name === projectName));
 
     return(
         <section className={`text-white p-2 flex flex-col justify-between items-center shadow-md shadow-red-800 rounded-xl opacity-0 ${visible ? "animate-fadeInUp" : ""}`}>
@@ -68,7 +69,7 @@ const ProjectCard : FC<Props> = ({projectName, image, tags, tagsColors, simpleDe
                 </section>
             </section>
             <section className="flex justify-center mt-5">
-                <Link href={`/projects/${projectsData().findIndex((obj) => obj.name === projectName)}`}>
+                <Link href={`/project/${projectsData().findIndex((obj) => obj.name === projectName).toString()}`}>
                     <button className="m-2 p-2 bg-red-900 hover:bg-red-800 hover:scale-105 text-white text-xl font-bold cursor-pointer rounded-md transition-all duration-100 ease-in-out">
                         Show Project
                     </button>

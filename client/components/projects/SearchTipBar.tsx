@@ -1,7 +1,7 @@
 "use client";
 
 import type { FC } from "react";
-import { type Project } from "../../utils/ProjectsData";
+import { type Project } from "../../utils/ProjectTypes";
 import projectsData from "../../utils/ProjectsData";
 
 type Props = {

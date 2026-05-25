@@ -22,18 +22,8 @@ type Props = {
 // main component
 const page : FC<Props> = ({}) => {
 
-
     return(
-        <>
-            {/* <SEO
-                title="Projects - KKamildev Portfolio"
-                desc="Hi my name is Kamil Kijak, I am student of computer science. So find out about the most important - my projects"
-                url="https://aboutme.pixlesofte.com/projects"
-                img={me}
-            /> */}
-            <ProjectsPage/>
-            
-        </>
+        <ProjectsPage/>
     )
 }
 

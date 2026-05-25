@@ -3,7 +3,7 @@
 
 // import types
 import { type FC, type ReactNode } from "react";
-import { type Project } from "../utils/ProjectsData";
+import { type Project } from "../utils/ProjectTypes";
 
 // import modules
 import PageTitle from "../components/PageTitle";

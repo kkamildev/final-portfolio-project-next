@@ -2,8 +2,7 @@
 "use client"
 
 // import types
-import type { IconDefinition } from "@fortawesome/free-solid-svg-icons"
-import type { ReactNode } from "react"
+import { Project, ProjectSource, TechnologyCard} from "./ProjectTypes"
 
 
 // import modules
@@ -15,47 +14,9 @@ import pms1 from "../assets/projects/pms1.png"
 import pms2 from "../assets/projects/pms2.png"
 import pms3 from "../assets/projects/pms3.png"
 import portfolio1 from "../assets/projects/portfolio1.png"
-import { StaticImageData } from "next/image"
+
 // import theTunnelnet1 from "../assets/projects/theTunnelnet1.png"
 
-// TS types
-
-type ProjectSource = {
-    href:string,
-    icon:IconDefinition,
-    text:string,
-    buttonColor:string
-}
-
-type ImageDescription = {
-    image:StaticImageData,
-    title:string,
-    alt:string
-}
-type Description = {
-    title:string,
-    content:ReactNode,
-    barColor:string
-}
-type TechnologyCard = {
-    title:string,
-    shadowColor:string,
-    points:string[]
-}
-
-type Project = {
-    name:string,
-    simpleDescription:string,
-    tags:string[],
-    tagsColors:string[],
-    image:StaticImageData,
-    completed:boolean,
-
-    sources?:ProjectSource[],
-    images?:ImageDescription[],
-    text?:Description[],
-    technologies?:TechnologyCard[]
-}
 
 
 // main component
@@ -405,4 +366,3 @@ const projectsData = () : Project[] => {
 
 // export modules
 export default projectsData;
-export type {Project, ProjectSource, TechnologyCard}
